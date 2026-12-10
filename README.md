@@ -6,6 +6,9 @@ Fill prints a 30-day execution-quality receipt for any Solana wallet: each swap 
 
 Built for the [Long Tail](https://superteam.fun/earn/hackathon/long-tail) hackathon, **Trading & Financial Markets** track only. Twin stays on Analytics.
 
+- Live: [fill-solana.vercel.app](https://fill-solana.vercel.app)
+- GitHub: [crtmneric/fill-solana](https://github.com/crtmneric/fill-solana)
+
 **Data provided by [CoinGecko](https://www.coingecko.com/en/api).**
 
 ## Screenshots
@@ -70,6 +73,8 @@ Every fill and candle comes from the CoinGecko Pro API (`https://pro-api.coingec
 Guest path: open the app → **Trader** → leak paper → **Size** → tap a mint (thin POPPY vs liquid WBTC) → Size it.
 
 Swap path (optional): connect Phantom → Swap at 50 bps cap.
+
+Submit only on the [Trading listing](https://superteam.fun/earn/listing/long-tail-trading-and-financial-markets-with-coingecko-data/). Do not enter Analytics, Consumer, Agents, or Seeker with this repo.
 
 ## Risks
 
