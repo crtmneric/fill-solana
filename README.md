@@ -1,36 +1,83 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Fill
 
-## Getting Started
+How much did the DEX take?
 
-First, run the development server:
+Fill prints a 30-day execution-quality receipt for any Solana wallet: each swap versus the CoinGecko candle close, then a next-trade sizer capped at 50 bps. One number. Optional Jupiter swap with minOut.
 
-```bash
+Built for the [Long Tail](https://superteam.fun/earn/hackathon/long-tail) hackathon, **Trading & Financial Markets** track only. Twin stays on Analytics.
+
+**Data provided by [CoinGecko](https://www.coingecko.com/en/api).**
+
+## Screenshots
+
+| Land | Leak |
+| --- | --- |
+| ![Land](docs/land.png) | ![Leak](docs/leak.png) |
+
+| Size | Cap |
+| --- | --- |
+| ![Size](docs/size.png) | ![Cap](docs/cap.png) |
+
+## Setup
+
+Windows / PowerShell:
+
+```powershell
+npm install
+copy .env.example .env.local
+# edit .env.local and paste your CoinGecko Analyst/Pro key
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). Paste a Solana address, or print a preset. No wallet required to read a leak.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+COINGECKO_API_KEY=          # required, server-only
+SOLANA_RPC_URL=             # optional, public RPC is enough for one swap
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Never commit `.env.local`. The key is read only in `app/api/*`.
 
-## Learn More
+### Deploy (Vercel)
 
-To learn more about Next.js, take a look at the following resources:
+```powershell
+npx vercel login
+npx vercel env add COINGECKO_API_KEY
+npx vercel --prod
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## How CoinGecko is used
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Every fill and candle comes from the CoinGecko Pro API (`https://pro-api.coingecko.com/api/v3`, header `x-cg-pro-api-key`). Calls run on the server over IPv4 (`family: 4`). Successful responses are cached for 60 seconds. Failures are never cached. Unmatched fills are shown as unmatched — never invented.
 
-## Deploy on Vercel
+| Endpoint | Why |
+| --- | --- |
+| `GET /onchain/networks/solana/wallets/{address}/trades` | 30-day DEX fills |
+| `GET /onchain/networks/solana/tokens/{address}/ohlcv/minute` (then 15m / 1h if needed) | Candle close at fill time |
+| `GET /onchain/networks/solana/tokens/{address}` | Symbol, decimals, last price |
+| `GET /onchain/networks/solana/tokens/{address}/pools` | Top-pool liquidity for the sizer |
+| `GET /simple/token_price/solana` | Live last used in the sizer |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**Leak:** quote-funded swaps only (SOL/USDC/USDT in or out). Fill USD versus the closest CoinGecko candle, preferring the 1-minute close. Buy overpay and sell underpay both count. Quote-to-quote skipped. The mid is labelled **vs CoinGecko candle close**, not a CLOB mid. Aggregator hops are not reconstructed.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## How Solana is used
+
+- Receipts are Solana-address-scoped. CoinGecko’s Solana wallet and pool endpoints are the data layer.
+- Size screen: Wallet Standard connect, then a Jupiter lite quote (`https://lite-api.jup.ag/swap/v1`) from USDC into the mint with `slippageBps=50` so minOut is on-chain. Paper trading is allowed — you do not have to send.
+
+## Demo
+
+Guest path: open the app → **Trader** → leak paper → **Size** → tap a mint (thin POPPY vs liquid WBTC) → Size it.
+
+Swap path (optional): connect Phantom → Swap at 50 bps cap.
+
+## Risks
+
+- CoinGecko’s 1-minute close is not a CLOB mid. We label it.
+- Aggregator routes span several pools; we match the wallet trade’s token OHLCV, not every hop.
+- Prop AMMs can quote rich and fill poor — Fill measures the fill, which is the point.
+- Minute candles only cover ~16 hours per request. Older fills fall back to 15m / 1h. If no candle, the row is unmatched.
+
+## Stack
+
+Next.js 16 (App Router) · TypeScript · Tailwind v4 · CoinGecko Pro API · Jupiter · Solana Wallet Adapter · Vercel
