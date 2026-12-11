@@ -74,7 +74,7 @@ Guest path: open the app → **Trader** → leak paper → **Size** → tap a mi
 
 Swap path (optional): connect Phantom → Swap at 50 bps cap.
 
-Silent walkthrough: [fill-solana.vercel.app/watch](https://fill-solana.vercel.app/watch) (also `/fill-demo.mp4`). Superteam wants YouTube, Loom, or X — upload `docs/demo.mp4` and paste that link on the Trading listing.
+Sales cut (voice + title cards): [fill-solana.vercel.app/watch](https://fill-solana.vercel.app/watch) (also `/fill-demo.mp4`). Built like Twin: Edge TTS + Ken Burns stills. Superteam wants YouTube, Loom, or X — upload `docs/fill-demo.mp4` and paste that link.
 
 Submit only on the [Trading listing](https://superteam.fun/earn/listing/long-tail-trading-and-financial-markets-with-coingecko-data/). Do not enter Analytics, Consumer, Agents, or Seeker with this repo.
 

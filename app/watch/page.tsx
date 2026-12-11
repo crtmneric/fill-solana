@@ -21,7 +21,7 @@ export default function Watch() {
           preload="metadata"
         />
         <p className="mt-8 text-[14px] text-mute">
-          Trader wallet, 30-day leak, then max size for 50 bps. Data provided by CoinGecko.
+          Ninety-six seconds. Voice, title cards, the leak, then a 50 bps cap. Data provided by CoinGecko.
         </p>
         <a
           href="/"

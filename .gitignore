@@ -27,6 +27,11 @@ tmp-*.json
 tmp-*.mjs
 docs/demo-raw/
 docs/demo-frames/
+docs/demo/clip*.mp4
+docs/demo/picture.mp4
+docs/demo/bed.wav
+docs/demo/concat.txt
+docs/demo/voice.vtt
 
 # debug
 npm-debug.log*
