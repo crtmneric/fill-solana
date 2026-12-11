@@ -74,7 +74,7 @@ Guest path: open the app → **Trader** → leak paper → **Size** → tap a mi
 
 Swap path (optional): connect Phantom → Swap at 50 bps cap.
 
-Silent walkthrough of production: [`docs/demo.mp4`](docs/demo.mp4). Upload that file to YouTube, Loom, or X and paste the public link on the Trading listing.
+Silent walkthrough: [fill-solana.vercel.app/watch](https://fill-solana.vercel.app/watch) (also `/fill-demo.mp4`). Superteam wants YouTube, Loom, or X — upload `docs/demo.mp4` and paste that link on the Trading listing.
 
 Submit only on the [Trading listing](https://superteam.fun/earn/listing/long-tail-trading-and-financial-markets-with-coingecko-data/). Do not enter Analytics, Consumer, Agents, or Seeker with this repo.
 
